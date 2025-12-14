@@ -1,0 +1,17 @@
+# docker-compose.yaml
+version: '3.8'
+
+services:
+  # 1. アプリケーションサービス (mORMot2 Webサーバー)
+  webapp:
+    # Dockerfileはプロジェクトルートにあることを指定
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: mormot-sample2:latest
+    container_name: mormot-sample2
+    stdin_open: true
+    tty: true
+        
+    ports:
+      - "8080:8080"
